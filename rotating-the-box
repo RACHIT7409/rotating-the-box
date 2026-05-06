@@ -1,0 +1,35 @@
+class Solution {
+public:
+    vector<vector<char>> rotateTheBox(vector<vector<char>>& boxGrid) {
+        int row=boxGrid.size();
+        int col=boxGrid[0].size();
+
+     for(int i=0;i<row;i++){
+        for(int j=0;j<col;j++){
+          if(boxGrid[i][j]=='*'){
+              continue ;
+          }
+          
+        if(boxGrid[i][j]=='.'){
+            int k=j;
+            while(k>0 && boxGrid[i][k-1]=='#'){
+              char temp=boxGrid[i][k];
+             boxGrid[i][k] =boxGrid[i][k-1];
+             boxGrid[i][k-1]=temp;
+             k--;
+            }
+           
+          }
+        }
+     }
+
+vector<vector<char>>temp2(col,vector<char>(row));
+for(int i=0;i<col;i++){
+    for(int j=0;j<row;j++){
+         temp2[i][j]=boxGrid[row-j-1][i];
+    }
+}
+
+return temp2;
+    }
+};
